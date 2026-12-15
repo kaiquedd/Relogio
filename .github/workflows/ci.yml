@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fazer checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validar HTML
+        run: npx --yes html-validate index.html
+
+      - name: Verificar caminhos locais e âncoras
+        run: |
+          python3 - <<'EOF'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import sys
+
+          html = Path("index.html").read_text(encoding="utf-8")
+
+          class LinkChecker(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.refs = []
+
+              def handle_starttag(self, tag, attrs):
+                  attr_map = dict(attrs)
+                  if "id" in attr_map:
+                      self.ids.add(attr_map["id"])
+                  for key in ("src", "href"):
+                      if key in attr_map:
+                          self.refs.append((key, attr_map[key]))
+
+          checker = LinkChecker()
+          checker.feed(html)
+
+          errors = []
+          for kind, target in checker.refs:
+              if target.startswith(("http://", "https://", "mailto:")):
+                  continue
+              if target.startswith("#"):
+                  anchor = target[1:]
+                  if anchor not in checker.ids:
+                      errors.append(f"Âncora inexistente: {target}")
+              else:
+                  path = Path(target.split("#", 1)[0])
+                  if not path.exists():
+                      errors.append(f"Arquivo não encontrado ({kind}): {target}")
+
+          if errors:
+              for err in errors:
+                  print(f"ERRO: {err}", file=sys.stderr)
+              sys.exit(1)
+
+          print("Todos os caminhos locais e âncoras são válidos.")
+          EOF
