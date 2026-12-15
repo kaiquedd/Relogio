@@ -29,16 +29,20 @@ Acesse [a prévia local](http://127.0.0.1:8000/). A página usa HTML e CSS, sem 
 | `styles.css` | Identidade visual, layout responsivo e estados de foco |
 | `assets/` | Ilustrações locais otimizadas para a web |
 | `reflexao.md` | Análise do fluxo de trabalho e dos aprendizados do projeto |
+| `.gitignore` | Arquivos locais e de editor ignorados pelo Git |
+| `LICENSE` | Licença MIT do projeto |
+| `.github/workflows/ci.yml` | Validação automática de HTML e caminhos locais em PRs |
 
 ## Fluxo de trabalho
 
-Cada frente tem uma issue, uma branch e um pull request para `main`. O histórico de `main` preserva o commit inicial e os nove commits seguintes usam Conventional Commits. Os PRs entram por rebase, e a descrição de cada um usa `Closes #N` para fechar sua issue correspondente.
+Cada frente tem uma issue, uma branch e um pull request para `main`. Os commits seguem Conventional Commits, os PRs passam por revisão e validação automática no GitHub Actions (`CI`), e a descrição usa `Closes #N` para fechar a issue correspondente.
 
-| Branch | Entrega | Issue |
+| Branch | Entrega | Referência |
 | --- | --- | --- |
 | `codex/estrutura` | Estrutura, modelo e galeria | [#1](https://github.com/kaiquedd/Relogio/issues/1) |
 | `codex/visual-acessibilidade` | Identidade visual, responsividade e acessibilidade | [#2](https://github.com/kaiquedd/Relogio/issues/2) |
 | `codex/documentacao-pages` | Documentação, reflexão e publicação | [#3](https://github.com/kaiquedd/Relogio/issues/3) |
+| `chore/governanca-ci` | `.gitignore`, licença MIT e CI de validação | [PR #8](https://github.com/kaiquedd/Relogio/pull/8) |
 
 O GitHub Pages publica a raiz de `main`. Os caminhos de CSS e imagens são relativos para funcionar no endereço do projeto, sob `/Relogio/`.
 
@@ -49,3 +53,7 @@ O GitHub Pages publica a raiz de `main`. Os caminhos de CSS e imagens são relat
 - As famílias tipográficas são [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) e [DM Sans](https://fonts.google.com/specimen/DM+Sans), servidas pelo Google Fonts com fontes locais de reserva.
 
 Este trabalho é um projeto acadêmico independente, sem vínculo com a Rolex.
+
+## Licença
+
+Distribuído sob a [licença MIT](LICENSE).
