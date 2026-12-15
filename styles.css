@@ -2,11 +2,11 @@
   color-scheme: light;
   --ocean: #081a24;
   --ink: #14252a;
-  --muted-ink: #4b5d5f;
+  --muted-ink: #3c5153;
   --paper: #f4f3ed;
   --mist: #e7ece8;
   --foam: #f4f7f3;
-  --silver: #c3d0cf;
+  --silver: #cedad7;
   --signal: #bce8dc;
   --rule: #bdc9c4;
   --display: "Instrument Serif", Georgia, serif;
@@ -36,6 +36,32 @@ dd {
 
 a {
   color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid #13644f;
+  outline-offset: 5px;
+}
+
+.site-header a:focus-visible,
+.hero a:focus-visible,
+.site-footer a:focus-visible {
+  outline-color: var(--foam);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 2;
+  inset: 1rem auto auto 1rem;
+  transform: translateY(calc(-100% - 2rem));
+  padding: 0.65rem 1rem;
+  background: var(--foam);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 img {
@@ -295,6 +321,9 @@ img {
 }
 
 .site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--foam);
   text-underline-offset: 0.28em;
 }
