@@ -13,6 +13,8 @@
       <nav aria-label="Menu principal">
         <ul class="site-nav">
           <li><a href="#modelo">O modelo</a></li>
+          <li><a href="#caracteristicas">Características</a></li>
+          <li><a href="#galeria">Galeria</a></li>
         </ul>
       </nav>
     </div>
@@ -25,7 +27,7 @@
           <p class="hero__reference">Oyster Perpetual <span>Ref. 124060</span></p>
           <h1 id="titulo">Submariner</h1>
           <p class="hero__description">Um relógio de mergulho em aço Oystersteel, com mostrador preto e luneta de cerâmica graduada em 60 minutos.</p>
-          <a class="action" href="https://www.rolex.com/pt-br/watches/submariner/m124060-0001">Ver ficha oficial</a>
+          <a class="action" href="#caracteristicas">Explorar características <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <img
@@ -37,11 +39,63 @@
         fetchpriority="high"
       >
     </section>
+
+    <section class="specifications" id="caracteristicas" aria-labelledby="titulo-caracteristicas">
+      <div class="frame">
+        <div class="section-heading">
+          <h2 id="titulo-caracteristicas">Feito para o mergulho.</h2>
+          <p>A luneta gira em um único sentido e permite acompanhar o tempo decorrido. Os índices luminescentes ajudam na leitura em ambientes escuros.</p>
+        </div>
+
+        <dl class="specifications__list">
+          <div>
+            <dt>Diâmetro da caixa</dt>
+            <dd>41 <span>mm</span></dd>
+          </div>
+          <div>
+            <dt>Resistência à água</dt>
+            <dd>300 <span>m</span></dd>
+          </div>
+          <div>
+            <dt>Reserva de corda aprox.</dt>
+            <dd>70 <span>h</span></dd>
+          </div>
+          <div>
+            <dt>Calibre automático</dt>
+            <dd>3230</dd>
+          </div>
+        </dl>
+        <a class="text-link" href="https://www.rolex.com/pt-br/watches/submariner/m124060-0001">Consultar ficha técnica na Rolex</a>
+      </div>
+    </section>
+
+    <section class="gallery" id="galeria" aria-labelledby="titulo-galeria">
+      <div class="frame">
+        <div class="section-heading">
+          <h2 id="titulo-galeria">De perto.</h2>
+          <p>O mostrador e a pulseira Oyster em duas ilustrações de detalhe.</p>
+        </div>
+
+        <div class="gallery__grid">
+          <figure>
+            <img src="assets/submariner-mostrador.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="Detalhe dos ponteiros e dos índices claros sobre o mostrador preto">
+            <figcaption>Mostrador preto com indicadores luminescentes</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/submariner-pulseira.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="Elos largos de aço escovado junto à lateral da caixa do relógio">
+            <figcaption>Pulseira Oyster com três fileiras de elos</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__inner frame">
-      <p>Projeto acadêmico independente, sem vínculo com a Rolex.</p>
+      <div>
+        <p>Projeto acadêmico independente, sem vínculo com a Rolex.</p>
+        <p>As imagens são ilustrações geradas por inteligência artificial.</p>
+      </div>
       <a href="https://github.com/kaiquedd/Relogio">Repositório no GitHub</a>
     </div>
   </footer>
