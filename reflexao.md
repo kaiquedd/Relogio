@@ -1,5 +1,11 @@
 # Reflexão sobre o projeto integrador
 
+## A experiência da dupla
+
+Já tínhamos usado Git em alguns projetos da universidade. Nesta atividade, achamos interessante seguir o fluxo manualmente, etapa por etapa. Tivemos dúvidas ao ler o histórico com `git log`, gerenciar branches e decidir como dividir as mudanças entre os commits. Também tivemos dúvidas sobre o passo a passo na aba Issues do GitHub.
+
+O projeto reuniu essas dúvidas em um mesmo fluxo. Usamos as issues para definir cada entrega, as branches para desenvolver as mudanças e o histórico de `main` para conferir o que entrou após cada pull request.
+
 ## O histórico é parte da entrega
 
 O projeto começou com um commit que continha um README provisório. A decisão de preservar esse ponto de partida influenciou todo o fluxo. A meta de dez commits em `main` deixou espaço para nove mudanças novas, divididas em três pull requests. Cada commit passou a representar uma etapa que pode ser reconhecida pelo título e conferida pela diferença de arquivos.
