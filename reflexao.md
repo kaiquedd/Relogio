@@ -10,7 +10,7 @@ O projeto reuniu essas dúvidas em um mesmo fluxo. Usamos as issues para definir
 
 O projeto começou com um commit que continha um README provisório. A decisão de preservar esse ponto de partida influenciou todo o fluxo. A meta de dez commits em `main` deixou espaço para nove mudanças novas, divididas em três pull requests. Cada commit passou a representar uma etapa que pode ser reconhecida pelo título e conferida pela diferença de arquivos.
 
-O método de integração também afeta o resultado da atividade. O rebase levou cada mudança para `main` individualmente, com novos identificadores. Conferir a contagem depois de cada integração permitiu acompanhar a meta em três etapas, com 4, 7 e 10 commits.
+O método de integração também afeta o resultado da atividade. O rebase levou cada mudança dos três primeiros PRs para `main` individualmente, permitindo acompanhar a meta inicial em três etapas, com 4, 7 e 10 commits. Embora a dupla tenha participado junta desde as etapas iniciais, os primeiros registros ficaram apenas no usuário de um dos integrantes; em seguida, o projeto recebeu novas entregas — incluindo o PR #8 (`chore/governanca-ci`), no qual a outra metade da dupla passou a registrar seus próprios commits, abrir issue e conduzir o PR até a revisão e o merge.
 
 ## Issues, branches e revisão
 
@@ -22,4 +22,4 @@ Uma consequência dessa sequência foi que a primeira versão em `main` tinha o 
 
 O endereço do site termina em `/Relogio/`. Por isso, a página referencia o CSS e as imagens com caminhos relativos. O teste em uma tela estreita e a navegação com Tab e Enter ajudaram a verificar o acesso ao conteúdo em condições diferentes da visualização em desktop.
 
-Uma melhoria para outro projeto seria automatizar a conferência dos caminhos das imagens e dos links entre seções a cada PR. A revisão visual ainda seria necessária para avaliar legibilidade, foco e enquadramento das imagens.
+Como evolução do projeto, essa conferência dos caminhos locais, das âncoras internas e da validação do HTML foi automatizada em cada PR por meio do GitHub Actions (`.github/workflows/ci.yml`), que chegou a apontar a padronização de `<!DOCTYPE html>` antes do merge do PR #8. A revisão visual ainda permanece necessária para avaliar legibilidade, foco e enquadramento das imagens.
